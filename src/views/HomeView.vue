@@ -54,7 +54,7 @@ import { onMounted, ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import UsersList from '@/views/UsersList.vue'
 
-type User = { id:number; nombre:string; email:string; rol:'admin'|'usuario' }
+type User = { id:number; nombre:string; email:string; rol:'admin'|'usuario'; created_at:Date }
 
 const router = useRouter()
 const search = ref('')

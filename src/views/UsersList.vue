@@ -15,7 +15,7 @@
 import { ref, onMounted, computed } from 'vue'
 import api from '@/services/api'
 
-type Usuario = { id:number; nombre:string; email:string; rol:'admin'|'usuario' }
+type Usuario = { id:number; nombre:string; email:string; rol:'admin'|'usuario'; created_at?:string }
 
 const props = defineProps<{ searchTerm?: string }>()
 
@@ -26,6 +26,8 @@ const headers = [
   { title: 'Nombre', value: 'nombre' },
   { title: 'Email',  value: 'email' },
   { title: 'Rol',    value: 'rol' },
+  { title: 'Fecha Creacion', value: 'created_at' },
+
 ]
 
 // carga desde la API
