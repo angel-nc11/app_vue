@@ -10,6 +10,10 @@ const router = createRouter({
 
     { path: '/usuarios/nuevo', name: 'usuarios-nuevo', component: () => import('@/views/UserForm.vue'), meta: { requiresAuth: true } },
     { path: '/usuarios/:id/editar', name: 'usuarios-editar', component: () => import('@/views/UserForm.vue'), props: true, meta: { requiresAuth: true } },
+    
+    
+    {path: '/usuarios/:id/tareas', name: 'usuarios-tareas', component: () => import('@/views/TareasList.vue'), props: true, meta: { requiresAuth: true }},
+    {path: '/usuarios/:id/tareas/nuevo', name: 'tareas-nuevo', component: () => import('@/views/TareasForm.vue'), props: true, meta: { requiresAuth: true }},
 
     { path: '/:pathMatch(.*)*', redirect: '/usuarios' },
   ],

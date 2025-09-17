@@ -6,6 +6,16 @@
         <v-card class="pa-4">
           <div class="text-subtitle-1 mb-2">Acciones</div>
 
+          <!-- Buscar (filtra en UsersList) -->
+          <v-text-field
+            v-model="search"
+            label="Buscar usuarios"
+            prepend-inner-icon="mdi-magnify"
+            density="comfortable"
+            clearable
+            class="mb-1"
+          />
+
           <!-- Agregar usuario: habilitado solo si es admin -->
           <v-btn
             block color="primary" class="mb-3"
@@ -15,15 +25,17 @@
             Agregar usuario
           </v-btn>
 
-          <!-- Buscar (filtra en UsersList) -->
-          <v-text-field
-            v-model="search"
-            label="Buscar usuarios"
-            prepend-inner-icon="mdi-magnify"
-            density="comfortable"
-            clearable
-            class="mb-4"
-          />
+          
+
+          <!-- Listar tareas del usuario (pasa el id por la ruta) -->
+          <v-btn
+            block color="secondary" class="mb-6"
+            :disabled="!user"
+            @click="goListTareas(user!.id)"
+          >
+            Listar mis tareas 
+          </v-btn>
+
 
           <v-btn block color="error" variant="tonal" @click="logout">
             Cerrar sesión
@@ -68,6 +80,7 @@ onMounted(() => {
 const isAdmin = computed(() => user.value?.rol === 'admin')
 
 const goAddUser = () => router.push('/usuarios/nuevo')
+const goListTareas = (id: number) => router.push(`/usuarios/${id}/tareas`)
 
 const logout = () => {
   localStorage.removeItem('token')
